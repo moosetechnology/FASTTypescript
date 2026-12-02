@@ -11541,6 +11541,2055 @@ enum Style {
 ]
 
 { #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIArrayDestructuring [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIArrayDestructuring 	"
+
+	self parse: 'const [a, b] = list;'.
+
+	self assert: (fast allWithType: FASTTypeScriptArrayPattern) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 3.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const [a, b] = list;'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '[a, b] = list'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: '[a, b]'.
+			self assert: (self topEntity isOfType: FASTTypeScriptArrayPattern).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 2.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'a'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 2).
+				self assert: self topEntity sourceCode equals: 'b'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: 'list'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIArrayDestructuringWithDefault [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIArrayDestructuringWithDefault 	"
+
+	self parse: 'const [a = 1, b] = list;'.
+
+	self assert: (fast allWithType: FASTTypeScriptArrayPattern) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptAssignmentPattern) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 3.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptNumber) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const [a = 1, b] = list;'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '[a = 1, b] = list'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: '[a = 1, b]'.
+			self assert: (self topEntity isOfType: FASTTypeScriptArrayPattern).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 2.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'a = 1'.
+				self assert: (self topEntity isOfType: FASTTypeScriptAssignmentPattern).
+				
+				"Testing value of monovalue relation left"
+				self assert: self topEntity left isNotNil.
+
+					stack push: self topEntity left.
+					self assert: self topEntity sourceCode equals: 'a'.
+					self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+					stack pop.
+				
+				"Testing value of monovalue relation right"
+				self assert: self topEntity right isNotNil.
+
+					stack push: self topEntity right.
+					self assert: self topEntity sourceCode equals: '1'.
+					self assert: (self topEntity isOfType: FASTTypeScriptNumber).
+					self assert: (self topEntity isOfType: FASTTLiteral).
+					stack pop.
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 2).
+				self assert: self topEntity sourceCode equals: 'b'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: 'list'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIAwaitExpression [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIAwaitExpression 	"
+
+	self parse: 'async function load() {
+  const data = await fetch(url);
+}'.
+
+	self assert: (fast allWithType: FASTTypeScriptArguments) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptAwaitExpression) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptCallExpression) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptFormalParameters) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptFunctionDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 4.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStatementBlock) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'async function load() {
+  const data = await fetch(url);
+}' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTTypeScriptFunctionDeclaration).
+	
+	"Testing value of monovalue relation body"
+	self assert: self topEntity body isNotNil.
+
+		stack push: self topEntity body.
+		self assert: self topEntity sourceCode equals: '{
+  const data = await fetch(url);
+}' withPlatformLineEndings.
+		self assert: (self topEntity isOfType: FASTTypeScriptStatementBlock).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'const data = await fetch(url);'.
+			self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+			
+			"Testing value of multivalued relation genericChildren"
+			self assert: self topEntity genericChildren size equals: 1.
+			
+				stack push: (stack top genericChildren at: 1).
+				self assert: self topEntity sourceCode equals: 'data = await fetch(url)'.
+				self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+				
+				"Testing value of monovalue relation name"
+				self assert: self topEntity name isNotNil.
+
+					stack push: self topEntity name.
+					self assert: self topEntity sourceCode equals: 'data'.
+					self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+					stack pop.
+				
+				"Testing value of monovalue relation value"
+				self assert: self topEntity value isNotNil.
+
+					stack push: self topEntity value.
+					self assert: self topEntity sourceCode equals: 'await fetch(url)'.
+					self assert: (self topEntity isOfType: FASTTypeScriptAwaitExpression).
+					
+					"Testing value of monovalue relation childrenNode"
+					self assert: self topEntity childrenNode isNotNil.
+
+						stack push: self topEntity childrenNode.
+						self assert: self topEntity sourceCode equals: 'fetch(url)'.
+						self assert: (self topEntity isOfType: FASTTypeScriptCallExpression).
+						
+						"Testing value of monovalue relation arguments"
+						self assert: self topEntity arguments isNotNil.
+
+							stack push: self topEntity arguments.
+							self assert: self topEntity sourceCode equals: '(url)'.
+							self assert: (self topEntity isOfType: FASTTypeScriptArguments).
+							
+							"Testing value of multivalued relation argumentsList"
+							self assert: self topEntity argumentsList size equals: 1.
+							
+								stack push: (stack top argumentsList at: 1).
+								self assert: self topEntity sourceCode equals: 'url'.
+								self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+								stack pop.
+							stack pop.
+						
+						"Testing value of monovalue relation function"
+						self assert: self topEntity function isNotNil.
+
+							stack push: self topEntity function.
+							self assert: self topEntity sourceCode equals: 'fetch'.
+							self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+							stack pop.
+						stack pop.
+					stack pop.
+				stack pop.
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation name"
+	self assert: self topEntity name isNotNil.
+
+		stack push: self topEntity name.
+		self assert: self topEntity sourceCode equals: 'load'.
+		self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+		stack pop.
+	
+	"Testing value of monovalue relation parameters"
+	self assert: self topEntity parameters isNotNil.
+
+		stack push: self topEntity parameters.
+		self assert: self topEntity sourceCode equals: '()'.
+		self assert: (self topEntity isOfType: FASTTypeScriptFormalParameters)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIComputedPropertyName [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIComputedPropertyName 	"
+
+	self parse: 'const o = { [key]: 1 };'.
+
+	self assert: (fast allWithType: FASTTypeScriptComputedPropertyName) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptNumber) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptObject) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPair) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const o = { [key]: 1 };'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: 'o = { [key]: 1 }'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: 'o'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: '{ [key]: 1 }'.
+			self assert: (self topEntity isOfType: FASTTypeScriptObject).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 1.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: '[key]: 1'.
+				self assert: (self topEntity isOfType: FASTTypeScriptPair).
+				
+				"Testing value of monovalue relation key"
+				self assert: self topEntity key isNotNil.
+
+					stack push: self topEntity key.
+					self assert: self topEntity sourceCode equals: '[key]'.
+					self assert: (self topEntity isOfType: FASTTypeScriptComputedPropertyName).
+					
+					"Testing value of monovalue relation childrenNode"
+					self assert: self topEntity childrenNode isNotNil.
+
+						stack push: self topEntity childrenNode.
+						self assert: self topEntity sourceCode equals: 'key'.
+						self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+						stack pop.
+					stack pop.
+				
+				"Testing value of monovalue relation value"
+				self assert: self topEntity value isNotNil.
+
+					stack push: self topEntity value.
+					self assert: self topEntity sourceCode equals: '1'.
+					self assert: (self topEntity isOfType: FASTTypeScriptNumber).
+					self assert: (self topEntity isOfType: FASTTLiteral)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIConstructSignature [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIConstructSignature 	"
+
+	self parse: 'interface Factory {
+  new (x: number): Product;
+}'.
+
+	self assert: (fast allWithType: FASTTypeScriptConstructSignature) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptFormalParameters) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptInterfaceBody) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptInterfaceDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPredefinedType) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptRequiredParameter) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTypeAnnotation) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptTypeIdentifier) size equals: 2.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'interface Factory {
+  new (x: number): Product;
+}' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTTypeScriptInterfaceDeclaration).
+	
+	"Testing value of monovalue relation body"
+	self assert: self topEntity body isNotNil.
+
+		stack push: self topEntity body.
+		self assert: self topEntity sourceCode equals: '{
+  new (x: number): Product;
+}' withPlatformLineEndings.
+		self assert: (self topEntity isOfType: FASTTypeScriptInterfaceBody).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'new (x: number): Product'.
+			self assert: (self topEntity isOfType: FASTTypeScriptConstructSignature).
+			
+			"Testing value of monovalue relation parameters"
+			self assert: self topEntity parameters isNotNil.
+
+				stack push: self topEntity parameters.
+				self assert: self topEntity sourceCode equals: '(x: number)'.
+				self assert: (self topEntity isOfType: FASTTypeScriptFormalParameters).
+				
+				"Testing value of multivalued relation parameters"
+				self assert: self topEntity parameters size equals: 1.
+				
+					stack push: (stack top parameters at: 1).
+					self assert: self topEntity sourceCode equals: 'x: number'.
+					self assert: (self topEntity isOfType: FASTTypeScriptRequiredParameter).
+					
+					"Testing value of monovalue relation pattern"
+					self assert: self topEntity pattern isNotNil.
+
+						stack push: self topEntity pattern.
+						self assert: self topEntity sourceCode equals: 'x'.
+						self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+						stack pop.
+					
+					"Testing value of monovalue relation type"
+					self assert: self topEntity type isNotNil.
+
+						stack push: self topEntity type.
+						self assert: self topEntity sourceCode equals: ': number'.
+						self assert: (self topEntity isOfType: FASTTypeScriptTypeAnnotation).
+						
+						"Testing value of monovalue relation childrenNode"
+						self assert: self topEntity childrenNode isNotNil.
+
+							stack push: self topEntity childrenNode.
+							self assert: self topEntity sourceCode equals: 'number'.
+							self assert: (self topEntity isOfType: FASTTypeScriptPredefinedType).
+							stack pop.
+						stack pop.
+					stack pop.
+				stack pop.
+			
+			"Testing value of monovalue relation type"
+			self assert: self topEntity type isNotNil.
+
+				stack push: self topEntity type.
+				self assert: self topEntity sourceCode equals: ': Product'.
+				self assert: (self topEntity isOfType: FASTTypeScriptTypeAnnotation).
+				
+				"Testing value of monovalue relation childrenNode"
+				self assert: self topEntity childrenNode isNotNil.
+
+					stack push: self topEntity childrenNode.
+					self assert: self topEntity sourceCode equals: 'Product'.
+					self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier).
+					stack pop.
+				stack pop.
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation name"
+	self assert: self topEntity name isNotNil.
+
+		stack push: self topEntity name.
+		self assert: self topEntity sourceCode equals: 'Factory'.
+		self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIGeneratorFunctionExpression [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIGeneratorFunctionExpression 	"
+
+	self parse: 'const gen = function* () {
+  yield 1;
+};'.
+
+	self assert: (fast allWithType: FASTTypeScriptExpressionStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptFormalParameters) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptGeneratorFunction) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptNumber) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStatementBlock) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptYieldExpression) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const gen = function* () {
+  yield 1;
+};' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: 'gen = function* () {
+  yield 1;
+}' withPlatformLineEndings.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: 'gen'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: 'function* () {
+  yield 1;
+}' withPlatformLineEndings.
+			self assert: (self topEntity isOfType: FASTTypeScriptGeneratorFunction).
+			
+			"Testing value of monovalue relation body"
+			self assert: self topEntity body isNotNil.
+
+				stack push: self topEntity body.
+				self assert: self topEntity sourceCode equals: '{
+  yield 1;
+}' withPlatformLineEndings.
+				self assert: (self topEntity isOfType: FASTTypeScriptStatementBlock).
+				
+				"Testing value of multivalued relation childrenNodes"
+				self assert: self topEntity childrenNodes size equals: 1.
+				
+					stack push: (stack top childrenNodes at: 1).
+					self assert: self topEntity sourceCode equals: 'yield 1;'.
+					self assert: (self topEntity isOfType: FASTTypeScriptExpressionStatement).
+					
+					"Testing value of monovalue relation expression"
+					self assert: self topEntity expression isNotNil.
+
+						stack push: self topEntity expression.
+						self assert: self topEntity sourceCode equals: 'yield 1'.
+						self assert: (self topEntity isOfType: FASTTypeScriptYieldExpression).
+						
+						"Testing value of monovalue relation childrenNode"
+						self assert: self topEntity childrenNode isNotNil.
+
+							stack push: self topEntity childrenNode.
+							self assert: self topEntity sourceCode equals: '1'.
+							self assert: (self topEntity isOfType: FASTTypeScriptNumber).
+							self assert: (self topEntity isOfType: FASTTLiteral).
+							stack pop.
+						stack pop.
+					stack pop.
+				stack pop.
+			
+			"Testing value of monovalue relation parameters"
+			self assert: self topEntity parameters isNotNil.
+
+				stack push: self topEntity parameters.
+				self assert: self topEntity sourceCode equals: '()'.
+				self assert: (self topEntity isOfType: FASTTypeScriptFormalParameters)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIHTMLComment [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIHTMLComment 	"
+
+	self parse: '<!-- legacy comment
+let x = 1;'.
+
+	self assert: (fast allWithType: FASTTypeScriptHtmlComment) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptNumber) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne.
+	self assert: self topEntity sourceCode equals: '<!-- legacy comment
+let x = 1;' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTTypeScriptProgram).
+	self assert: (self topEntity isOfType: FamixTHasImmediateSource).
+	self assert: (self topEntity isOfType: FamixTSourceAnchor).
+	
+	"Testing value of multivalued relation childrenNodes"
+	self assert: self topEntity childrenNodes size equals: 2.
+	
+		stack push: (stack top childrenNodes at: 1).
+		self assert: self topEntity sourceCode equals: '<!-- legacy comment'.
+		self assert: (self topEntity isOfType: FASTTypeScriptHtmlComment).
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 2).
+		self assert: self topEntity sourceCode equals: 'let x = 1;'.
+		self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+		
+		"Testing value of multivalued relation genericChildren"
+		self assert: self topEntity genericChildren size equals: 1.
+		
+			stack push: (stack top genericChildren at: 1).
+			self assert: self topEntity sourceCode equals: 'x = 1'.
+			self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+			
+			"Testing value of monovalue relation name"
+			self assert: self topEntity name isNotNil.
+
+				stack push: self topEntity name.
+				self assert: self topEntity sourceCode equals: 'x'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			
+			"Testing value of monovalue relation value"
+			self assert: self topEntity value isNotNil.
+
+				stack push: self topEntity value.
+				self assert: self topEntity sourceCode equals: '1'.
+				self assert: (self topEntity isOfType: FASTTypeScriptNumber).
+				self assert: (self topEntity isOfType: FASTTLiteral).
+				stack pop.
+			stack pop.
+		stack pop.
+	self assert: self topEntity source equals: '<!-- legacy comment
+let x = 1;' withPlatformLineEndings
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIHashbangLine [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIHashbangLine 	"
+
+	self parse: '#!/usr/bin/env node
+let x = 1;'.
+
+	self assert: (fast allWithType: FASTTypeScriptHashBangLine) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptNumber) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne.
+	self assert: self topEntity sourceCode equals: '#!/usr/bin/env node
+let x = 1;' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTTypeScriptProgram).
+	self assert: (self topEntity isOfType: FamixTHasImmediateSource).
+	self assert: (self topEntity isOfType: FamixTSourceAnchor).
+	
+	"Testing value of multivalued relation childrenNodes"
+	self assert: self topEntity childrenNodes size equals: 2.
+	
+		stack push: (stack top childrenNodes at: 1).
+		self assert: self topEntity sourceCode equals: '#!/usr/bin/env node'.
+		self assert: (self topEntity isOfType: FASTTypeScriptHashBangLine).
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 2).
+		self assert: self topEntity sourceCode equals: 'let x = 1;'.
+		self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+		
+		"Testing value of multivalued relation genericChildren"
+		self assert: self topEntity genericChildren size equals: 1.
+		
+			stack push: (stack top genericChildren at: 1).
+			self assert: self topEntity sourceCode equals: 'x = 1'.
+			self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+			
+			"Testing value of monovalue relation name"
+			self assert: self topEntity name isNotNil.
+
+				stack push: self topEntity name.
+				self assert: self topEntity sourceCode equals: 'x'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			
+			"Testing value of monovalue relation value"
+			self assert: self topEntity value isNotNil.
+
+				stack push: self topEntity value.
+				self assert: self topEntity sourceCode equals: '1'.
+				self assert: (self topEntity isOfType: FASTTypeScriptNumber).
+				self assert: (self topEntity isOfType: FASTTLiteral).
+				stack pop.
+			stack pop.
+		stack pop.
+	self assert: self topEntity source equals: '#!/usr/bin/env node
+let x = 1;' withPlatformLineEndings
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIImportRequire [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIImportRequire 	"
+
+	self parse: 'import fs = require("fs");'.
+
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptImportRequireClause) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptImportStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptString) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStringFragment) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'import fs = require("fs");'.
+	self assert: (self topEntity isOfType: FASTTypeScriptImportStatement).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: 'fs = require("fs")'.
+		self assert: (self topEntity isOfType: FASTTypeScriptImportRequireClause).
+		
+		"Testing value of multivalued relation genericChildren"
+		self assert: self topEntity genericChildren size equals: 1.
+		
+			stack push: (stack top genericChildren at: 1).
+			self assert: self topEntity sourceCode equals: 'fs'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation source"
+		self assert: self topEntity source isNotNil.
+
+			stack push: self topEntity source.
+			self assert: self topEntity sourceCode equals: '"fs"'.
+			self assert: (self topEntity isOfType: FASTTypeScriptString).
+			self assert: (self topEntity isOfType: FASTTLiteral).
+			self assert: (self topEntity isOfType: FASTTStringLiteral).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 1.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'fs'.
+				self assert: (self topEntity isOfType: FASTTypeScriptStringFragment)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAILabeledStatement [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAILabeledStatement 	"
+
+	self parse: 'outer: for (const a of list) {
+  break outer;
+}'.
+
+	self assert: (fast allWithType: FASTTypeScriptBreakStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptForInStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptLabeledStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStatementBlock) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStatementIdentifier) size equals: 2.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'outer: for (const a of list) {
+  break outer;
+}' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTTypeScriptLabeledStatement).
+	
+	"Testing value of monovalue relation body"
+	self assert: self topEntity body isNotNil.
+
+		stack push: self topEntity body.
+		self assert: self topEntity sourceCode equals: 'for (const a of list) {
+  break outer;
+}' withPlatformLineEndings.
+		self assert: (self topEntity isOfType: FASTTypeScriptForInStatement).
+		
+		"Testing value of monovalue relation body"
+		self assert: self topEntity body isNotNil.
+
+			stack push: self topEntity body.
+			self assert: self topEntity sourceCode equals: '{
+  break outer;
+}' withPlatformLineEndings.
+			self assert: (self topEntity isOfType: FASTTypeScriptStatementBlock).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 1.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'break outer;'.
+				self assert: (self topEntity isOfType: FASTTypeScriptBreakStatement).
+				
+				"Testing value of monovalue relation label"
+				self assert: self topEntity label isNotNil.
+
+					stack push: self topEntity label.
+					self assert: self topEntity sourceCode equals: 'outer'.
+					self assert: (self topEntity isOfType: FASTTypeScriptStatementIdentifier).
+					stack pop.
+				stack pop.
+			stack pop.
+		
+		"Testing value of monovalue relation left"
+		self assert: self topEntity left isNotNil.
+
+			stack push: self topEntity left.
+			self assert: self topEntity sourceCode equals: 'a'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation right"
+		self assert: self topEntity right isNotNil.
+
+			stack push: self topEntity right.
+			self assert: self topEntity sourceCode equals: 'list'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation label"
+	self assert: self topEntity label isNotNil.
+
+		stack push: self topEntity label.
+		self assert: self topEntity sourceCode equals: 'outer'.
+		self assert: (self topEntity isOfType: FASTTypeScriptStatementIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIMappedTypeWithAddingModifier [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIMappedTypeWithAddingModifier 	"
+
+	self parse: 'type T = { [K in keyof X]+?: X[K] };'.
+
+	self assert: (fast allWithType: FASTTypeScriptAddingTypeAnnotation) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIndexSignature) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIndexTypeQuery) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptLookupType) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptMappedTypeClause) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptObjectType) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTypeAliasDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTypeIdentifier) size equals: 5.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'type T = { [K in keyof X]+?: X[K] };'.
+	self assert: (self topEntity isOfType: FASTTypeScriptTypeAliasDeclaration).
+	
+	"Testing value of monovalue relation name"
+	self assert: self topEntity name isNotNil.
+
+		stack push: self topEntity name.
+		self assert: self topEntity sourceCode equals: 'T'.
+		self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier).
+		stack pop.
+	
+	"Testing value of monovalue relation value"
+	self assert: self topEntity value isNotNil.
+
+		stack push: self topEntity value.
+		self assert: self topEntity sourceCode equals: '{ [K in keyof X]+?: X[K] }'.
+		self assert: (self topEntity isOfType: FASTTypeScriptObjectType).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: '[K in keyof X]+?: X[K]'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIndexSignature).
+			
+			"Testing value of multivalued relation genericChildren"
+			self assert: self topEntity genericChildren size equals: 1.
+			
+				stack push: (stack top genericChildren at: 1).
+				self assert: self topEntity sourceCode equals: 'K in keyof X'.
+				self assert: (self topEntity isOfType: FASTTypeScriptMappedTypeClause).
+				
+				"Testing value of monovalue relation name"
+				self assert: self topEntity name isNotNil.
+
+					stack push: self topEntity name.
+					self assert: self topEntity sourceCode equals: 'K'.
+					self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier).
+					stack pop.
+				
+				"Testing value of monovalue relation type"
+				self assert: self topEntity type isNotNil.
+
+					stack push: self topEntity type.
+					self assert: self topEntity sourceCode equals: 'keyof X'.
+					self assert: (self topEntity isOfType: FASTTypeScriptIndexTypeQuery).
+					
+					"Testing value of monovalue relation childrenNode"
+					self assert: self topEntity childrenNode isNotNil.
+
+						stack push: self topEntity childrenNode.
+						self assert: self topEntity sourceCode equals: 'X'.
+						self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier).
+						stack pop.
+					stack pop.
+				stack pop.
+			
+			"Testing value of monovalue relation type"
+			self assert: self topEntity type isNotNil.
+
+				stack push: self topEntity type.
+				self assert: self topEntity sourceCode equals: '+?: X[K]'.
+				self assert: (self topEntity isOfType: FASTTypeScriptAddingTypeAnnotation).
+				
+				"Testing value of monovalue relation childrenNode"
+				self assert: self topEntity childrenNode isNotNil.
+
+					stack push: self topEntity childrenNode.
+					self assert: self topEntity sourceCode equals: 'X[K]'.
+					self assert: (self topEntity isOfType: FASTTypeScriptLookupType).
+					
+					"Testing value of multivalued relation childrenNodes"
+					self assert: self topEntity childrenNodes size equals: 2.
+					
+						stack push: (stack top childrenNodes at: 1).
+						self assert: self topEntity sourceCode equals: 'X'.
+						self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier).
+						stack pop.
+					
+						stack push: (stack top childrenNodes at: 2).
+						self assert: self topEntity sourceCode equals: 'K'.
+						self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIMetaProperty [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIMetaProperty 	"
+
+	self parse: 'const u = import.meta.url;'.
+
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptMemberExpression) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptMetaProperty) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPropertyIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const u = import.meta.url;'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: 'u = import.meta.url'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: 'u'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: 'import.meta.url'.
+			self assert: (self topEntity isOfType: FASTTypeScriptMemberExpression).
+			
+			"Testing value of monovalue relation object"
+			self assert: self topEntity object isNotNil.
+
+				stack push: self topEntity object.
+				self assert: self topEntity sourceCode equals: 'import.meta'.
+				self assert: (self topEntity isOfType: FASTTypeScriptMetaProperty).
+				stack pop.
+			
+			"Testing value of monovalue relation property"
+			self assert: self topEntity property isNotNil.
+
+				stack push: self topEntity property.
+				self assert: self topEntity sourceCode equals: 'url'.
+				self assert: (self topEntity isOfType: FASTTypeScriptPropertyIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAINamespaceExport [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAINamespaceExport 	"
+
+	self parse: 'export * as utils from "./utils";'.
+
+	self assert: (fast allWithType: FASTTypeScriptExportStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptNamespaceExport) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptString) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStringFragment) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'export * as utils from "./utils";'.
+	self assert: (self topEntity isOfType: FASTTypeScriptExportStatement).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '* as utils'.
+		self assert: (self topEntity isOfType: FASTTypeScriptNamespaceExport).
+		
+		"Testing value of monovalue relation childrenNode"
+		self assert: self topEntity childrenNode isNotNil.
+
+			stack push: self topEntity childrenNode.
+			self assert: self topEntity sourceCode equals: 'utils'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation source"
+	self assert: self topEntity source isNotNil.
+
+		stack push: self topEntity source.
+		self assert: self topEntity sourceCode equals: '"./utils"'.
+		self assert: (self topEntity isOfType: FASTTypeScriptString).
+		self assert: (self topEntity isOfType: FASTTLiteral).
+		self assert: (self topEntity isOfType: FASTTStringLiteral).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: './utils'.
+			self assert: (self topEntity isOfType: FASTTypeScriptStringFragment)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAINamespaceImport [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAINamespaceImport 	"
+
+	self parse: 'import * as utils from "./utils";'.
+
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptImportClause) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptImportStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptNamespaceImport) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptString) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStringFragment) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'import * as utils from "./utils";'.
+	self assert: (self topEntity isOfType: FASTTypeScriptImportStatement).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '* as utils'.
+		self assert: (self topEntity isOfType: FASTTypeScriptImportClause).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: '* as utils'.
+			self assert: (self topEntity isOfType: FASTTypeScriptNamespaceImport).
+			
+			"Testing value of monovalue relation childrenNode"
+			self assert: self topEntity childrenNode isNotNil.
+
+				stack push: self topEntity childrenNode.
+				self assert: self topEntity sourceCode equals: 'utils'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation source"
+	self assert: self topEntity source isNotNil.
+
+		stack push: self topEntity source.
+		self assert: self topEntity sourceCode equals: '"./utils"'.
+		self assert: (self topEntity isOfType: FASTTypeScriptString).
+		self assert: (self topEntity isOfType: FASTTLiteral).
+		self assert: (self topEntity isOfType: FASTTStringLiteral).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: './utils'.
+			self assert: (self topEntity isOfType: FASTTypeScriptStringFragment)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIObjectDestructuringWithDefault [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIObjectDestructuringWithDefault 	"
+
+	self parse: 'const { a = 1 } = options;'.
+
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptNumber) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptObjectAssignmentPattern) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptObjectPattern) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptShorthandPropertyIdentifierPattern) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const { a = 1 } = options;'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '{ a = 1 } = options'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: '{ a = 1 }'.
+			self assert: (self topEntity isOfType: FASTTypeScriptObjectPattern).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 1.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'a = 1'.
+				self assert: (self topEntity isOfType: FASTTypeScriptObjectAssignmentPattern).
+				
+				"Testing value of monovalue relation left"
+				self assert: self topEntity left isNotNil.
+
+					stack push: self topEntity left.
+					self assert: self topEntity sourceCode equals: 'a'.
+					self assert: (self topEntity isOfType: FASTTypeScriptShorthandPropertyIdentifierPattern).
+					stack pop.
+				
+				"Testing value of monovalue relation right"
+				self assert: self topEntity right isNotNil.
+
+					stack push: self topEntity right.
+					self assert: self topEntity sourceCode equals: '1'.
+					self assert: (self topEntity isOfType: FASTTypeScriptNumber).
+					self assert: (self topEntity isOfType: FASTTLiteral).
+					stack pop.
+				stack pop.
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: 'options'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIObjectDestructuringWithRename [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIObjectDestructuringWithRename 	"
+
+	self parse: 'const { a: renamed } = options;'.
+
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptObjectPattern) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPairPattern) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPropertyIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const { a: renamed } = options;'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '{ a: renamed } = options'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: '{ a: renamed }'.
+			self assert: (self topEntity isOfType: FASTTypeScriptObjectPattern).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 1.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'a: renamed'.
+				self assert: (self topEntity isOfType: FASTTypeScriptPairPattern).
+				
+				"Testing value of monovalue relation key"
+				self assert: self topEntity key isNotNil.
+
+					stack push: self topEntity key.
+					self assert: self topEntity sourceCode equals: 'a'.
+					self assert: (self topEntity isOfType: FASTTypeScriptPropertyIdentifier).
+					stack pop.
+				
+				"Testing value of monovalue relation value"
+				self assert: self topEntity value isNotNil.
+
+					stack push: self topEntity value.
+					self assert: self topEntity sourceCode equals: 'renamed'.
+					self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+					stack pop.
+				stack pop.
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: 'options'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIOptionalChaining [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIOptionalChaining 	"
+
+	self parse: 'const n = user?.name;'.
+
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptMemberExpression) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptOptionalChain) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPropertyIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const n = user?.name;'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: 'n = user?.name'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: 'n'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: 'user?.name'.
+			self assert: (self topEntity isOfType: FASTTypeScriptMemberExpression).
+			
+			"Testing value of monovalue relation object"
+			self assert: self topEntity object isNotNil.
+
+				stack push: self topEntity object.
+				self assert: self topEntity sourceCode equals: 'user'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			
+			"Testing value of monovalue relation optionalChain"
+			self assert: self topEntity optionalChain isNotNil.
+
+				stack push: self topEntity optionalChain.
+				self assert: self topEntity sourceCode equals: '?.'.
+				self assert: (self topEntity isOfType: FASTTypeScriptOptionalChain).
+				stack pop.
+			
+			"Testing value of monovalue relation property"
+			self assert: self topEntity property isNotNil.
+
+				stack push: self topEntity property.
+				self assert: self topEntity sourceCode equals: 'name'.
+				self assert: (self topEntity isOfType: FASTTypeScriptPropertyIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIRegexLiteral [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIRegexLiteral 	"
+
+	self parse: 'const r = /ab+c/gi;'.
+
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptRegex) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptRegexFlags) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptRegexPattern) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const r = /ab+c/gi;'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: 'r = /ab+c/gi'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: 'r'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: '/ab+c/gi'.
+			self assert: (self topEntity isOfType: FASTTypeScriptRegex).
+			
+			"Testing value of monovalue relation flags"
+			self assert: self topEntity flags isNotNil.
+
+				stack push: self topEntity flags.
+				self assert: self topEntity sourceCode equals: 'gi'.
+				self assert: (self topEntity isOfType: FASTTypeScriptRegexFlags).
+				stack pop.
+			
+			"Testing value of monovalue relation pattern"
+			self assert: self topEntity pattern isNotNil.
+
+				stack push: self topEntity pattern.
+				self assert: self topEntity sourceCode equals: 'ab+c'.
+				self assert: (self topEntity isOfType: FASTTypeScriptRegexPattern)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAISequenceExpression [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAISequenceExpression 	"
+
+	self parse: 'for (i = 0, j = 10; i < j; i++, j--) {}'.
+
+	self assert: (fast allWithType: FASTTypeScriptAssignmentExpression) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptBinaryExpression) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptForStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 6.
+	self assert: (fast allWithType: FASTTypeScriptNumber) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptSequenceExpression) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptStatementBlock) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptUpdateExpression) size equals: 2.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'for (i = 0, j = 10; i < j; i++, j--) {}'.
+	self assert: (self topEntity isOfType: FASTTypeScriptForStatement).
+	
+	"Testing value of monovalue relation body"
+	self assert: self topEntity body isNotNil.
+
+		stack push: self topEntity body.
+		self assert: self topEntity sourceCode equals: '{}'.
+		self assert: (self topEntity isOfType: FASTTypeScriptStatementBlock).
+		stack pop.
+	
+	"Testing value of multivalued relation condition"
+	self assert: self topEntity condition size equals: 1.
+	
+		stack push: (stack top condition at: 1).
+		self assert: self topEntity sourceCode equals: 'i < j'.
+		self assert: (self topEntity isOfType: FASTTypeScriptBinaryExpression).
+		
+		"Testing value of monovalue relation left"
+		self assert: self topEntity left isNotNil.
+
+			stack push: self topEntity left.
+			self assert: self topEntity sourceCode equals: 'i'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation right"
+		self assert: self topEntity right isNotNil.
+
+			stack push: self topEntity right.
+			self assert: self topEntity sourceCode equals: 'j'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation increment"
+	self assert: self topEntity increment isNotNil.
+
+		stack push: self topEntity increment.
+		self assert: self topEntity sourceCode equals: 'i++, j--'.
+		self assert: (self topEntity isOfType: FASTTypeScriptSequenceExpression).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 2.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'i++'.
+			self assert: (self topEntity isOfType: FASTTypeScriptUpdateExpression).
+			
+			"Testing value of monovalue relation argument"
+			self assert: self topEntity argument isNotNil.
+
+				stack push: self topEntity argument.
+				self assert: self topEntity sourceCode equals: 'i'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			stack pop.
+		
+			stack push: (stack top childrenNodes at: 2).
+			self assert: self topEntity sourceCode equals: 'j--'.
+			self assert: (self topEntity isOfType: FASTTypeScriptUpdateExpression).
+			
+			"Testing value of monovalue relation argument"
+			self assert: self topEntity argument isNotNil.
+
+				stack push: self topEntity argument.
+				self assert: self topEntity sourceCode equals: 'j'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation initializer"
+	self assert: self topEntity initializer isNotNil.
+
+		stack push: self topEntity initializer.
+		self assert: self topEntity sourceCode equals: 'i = 0, j = 10'.
+		self assert: (self topEntity isOfType: FASTTypeScriptSequenceExpression).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 2.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'i = 0'.
+			self assert: (self topEntity isOfType: FASTTypeScriptAssignmentExpression).
+			
+			"Testing value of monovalue relation left"
+			self assert: self topEntity left isNotNil.
+
+				stack push: self topEntity left.
+				self assert: self topEntity sourceCode equals: 'i'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			
+			"Testing value of monovalue relation right"
+			self assert: self topEntity right isNotNil.
+
+				stack push: self topEntity right.
+				self assert: self topEntity sourceCode equals: '0'.
+				self assert: (self topEntity isOfType: FASTTypeScriptNumber).
+				self assert: (self topEntity isOfType: FASTTLiteral).
+				stack pop.
+			stack pop.
+		
+			stack push: (stack top childrenNodes at: 2).
+			self assert: self topEntity sourceCode equals: 'j = 10'.
+			self assert: (self topEntity isOfType: FASTTypeScriptAssignmentExpression).
+			
+			"Testing value of monovalue relation left"
+			self assert: self topEntity left isNotNil.
+
+				stack push: self topEntity left.
+				self assert: self topEntity sourceCode equals: 'j'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			
+			"Testing value of monovalue relation right"
+			self assert: self topEntity right isNotNil.
+
+				stack push: self topEntity right.
+				self assert: self topEntity sourceCode equals: '10'.
+				self assert: (self topEntity isOfType: FASTTypeScriptNumber).
+				self assert: (self topEntity isOfType: FASTTLiteral)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAISpreadElement [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAISpreadElement 	"
+
+	self parse: 'const all = [...first, ...second];'.
+
+	self assert: (fast allWithType: FASTTypeScriptArray) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 3.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptSpreadElement) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const all = [...first, ...second];'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: 'all = [...first, ...second]'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: 'all'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: '[...first, ...second]'.
+			self assert: (self topEntity isOfType: FASTTypeScriptArray).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 2.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: '...first'.
+				self assert: (self topEntity isOfType: FASTTypeScriptSpreadElement).
+				
+				"Testing value of monovalue relation childrenNode"
+				self assert: self topEntity childrenNode isNotNil.
+
+					stack push: self topEntity childrenNode.
+					self assert: self topEntity sourceCode equals: 'first'.
+					self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+					stack pop.
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 2).
+				self assert: self topEntity sourceCode equals: '...second'.
+				self assert: (self topEntity isOfType: FASTTypeScriptSpreadElement).
+				
+				"Testing value of monovalue relation childrenNode"
+				self assert: self topEntity childrenNode isNotNil.
+
+					stack push: self topEntity childrenNode.
+					self assert: self topEntity sourceCode equals: 'second'.
+					self assert: (self topEntity isOfType: FASTTypeScriptIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIStringEscapeSequence [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIStringEscapeSequence 	"
+
+	self parse: 'const s = "line\nnext";'.
+
+	self assert: (fast allWithType: FASTTypeScriptEscapeSequence) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptString) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStringFragment) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const s = "line\nnext";'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: 's = "line\nnext"'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: 's'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: '"line\nnext"'.
+			self assert: (self topEntity isOfType: FASTTypeScriptString).
+			self assert: (self topEntity isOfType: FASTTLiteral).
+			self assert: (self topEntity isOfType: FASTTStringLiteral).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 3.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'line'.
+				self assert: (self topEntity isOfType: FASTTypeScriptStringFragment).
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 2).
+				self assert: self topEntity sourceCode equals: '\n'.
+				self assert: (self topEntity isOfType: FASTTypeScriptEscapeSequence).
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 3).
+				self assert: self topEntity sourceCode equals: 'next'.
+				self assert: (self topEntity isOfType: FASTTypeScriptStringFragment)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAITemplateString [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAITemplateString 	"
+
+	self parse: 'const msg = `Hello ${name}!`;'.
+
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptLexicalDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStringFragment) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptTemplateString) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTemplateSubstitution) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptVariableDeclarator) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'const msg = `Hello ${name}!`;'.
+	self assert: (self topEntity isOfType: FASTTypeScriptLexicalDeclaration).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 1.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: 'msg = `Hello ${name}!`'.
+		self assert: (self topEntity isOfType: FASTTypeScriptVariableDeclarator).
+		
+		"Testing value of monovalue relation name"
+		self assert: self topEntity name isNotNil.
+
+			stack push: self topEntity name.
+			self assert: self topEntity sourceCode equals: 'msg'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+			stack pop.
+		
+		"Testing value of monovalue relation value"
+		self assert: self topEntity value isNotNil.
+
+			stack push: self topEntity value.
+			self assert: self topEntity sourceCode equals: '`Hello ${name}!`'.
+			self assert: (self topEntity isOfType: FASTTypeScriptTemplateString).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 3.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'Hello '.
+				self assert: (self topEntity isOfType: FASTTypeScriptStringFragment).
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 2).
+				self assert: self topEntity sourceCode equals: '${name}'.
+				self assert: (self topEntity isOfType: FASTTypeScriptTemplateSubstitution).
+				
+				"Testing value of monovalue relation childrenNode"
+				self assert: self topEntity childrenNode isNotNil.
+
+					stack push: self topEntity childrenNode.
+					self assert: self topEntity sourceCode equals: 'name'.
+					self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+					stack pop.
+				stack pop.
+			
+				stack push: (stack top childrenNodes at: 3).
+				self assert: self topEntity sourceCode equals: '!'.
+				self assert: (self topEntity isOfType: FASTTypeScriptStringFragment)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIThisType [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIThisType 	"
+
+	self parse: 'class Builder {
+  set(): this {
+    return this;
+  }
+}'.
+
+	self assert: (fast allWithType: FASTTypeScriptClassBody) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptClassDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptFormalParameters) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptMethodDefinition) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPropertyIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptReturnStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStatementBlock) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptThis) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptThisType) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTypeAnnotation) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTypeIdentifier) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'class Builder {
+  set(): this {
+    return this;
+  }
+}' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTTypeScriptClassDeclaration).
+	
+	"Testing value of monovalue relation body"
+	self assert: self topEntity body isNotNil.
+
+		stack push: self topEntity body.
+		self assert: self topEntity sourceCode equals: '{
+  set(): this {
+    return this;
+  }
+}' withPlatformLineEndings.
+		self assert: (self topEntity isOfType: FASTTypeScriptClassBody).
+		
+		"Testing value of multivalued relation genericChildren"
+		self assert: self topEntity genericChildren size equals: 1.
+		
+			stack push: (stack top genericChildren at: 1).
+			self assert: self topEntity sourceCode equals: 'set(): this {
+    return this;
+  }' withPlatformLineEndings.
+			self assert: (self topEntity isOfType: FASTTypeScriptMethodDefinition).
+			
+			"Testing value of monovalue relation body"
+			self assert: self topEntity body isNotNil.
+
+				stack push: self topEntity body.
+				self assert: self topEntity sourceCode equals: '{
+    return this;
+  }' withPlatformLineEndings.
+				self assert: (self topEntity isOfType: FASTTypeScriptStatementBlock).
+				
+				"Testing value of multivalued relation childrenNodes"
+				self assert: self topEntity childrenNodes size equals: 1.
+				
+					stack push: (stack top childrenNodes at: 1).
+					self assert: self topEntity sourceCode equals: 'return this;'.
+					self assert: (self topEntity isOfType: FASTTypeScriptReturnStatement).
+					
+					"Testing value of monovalue relation childrenNode"
+					self assert: self topEntity childrenNode isNotNil.
+
+						stack push: self topEntity childrenNode.
+						self assert: self topEntity sourceCode equals: 'this'.
+						self assert: (self topEntity isOfType: FASTTypeScriptThis).
+						stack pop.
+					stack pop.
+				stack pop.
+			
+			"Testing value of monovalue relation name"
+			self assert: self topEntity name isNotNil.
+
+				stack push: self topEntity name.
+				self assert: self topEntity sourceCode equals: 'set'.
+				self assert: (self topEntity isOfType: FASTTypeScriptPropertyIdentifier).
+				stack pop.
+			
+			"Testing value of monovalue relation parameters"
+			self assert: self topEntity parameters isNotNil.
+
+				stack push: self topEntity parameters.
+				self assert: self topEntity sourceCode equals: '()'.
+				self assert: (self topEntity isOfType: FASTTypeScriptFormalParameters).
+				stack pop.
+			
+			"Testing value of monovalue relation return_type"
+			self assert: self topEntity return_type isNotNil.
+
+				stack push: self topEntity return_type.
+				self assert: self topEntity sourceCode equals: ': this'.
+				self assert: (self topEntity isOfType: FASTTypeScriptTypeAnnotation).
+				
+				"Testing value of monovalue relation childrenNode"
+				self assert: self topEntity childrenNode isNotNil.
+
+					stack push: self topEntity childrenNode.
+					self assert: self topEntity sourceCode equals: 'this'.
+					self assert: (self topEntity isOfType: FASTTypeScriptThisType).
+					stack pop.
+				stack pop.
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation name"
+	self assert: self topEntity name isNotNil.
+
+		stack push: self topEntity name.
+		self assert: self topEntity sourceCode equals: 'Builder'.
+		self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAITypeParameterDefault [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAITypeParameterDefault 	"
+
+	self parse: 'type Box<T = string> = { value: T };'.
+
+	self assert: (fast allWithType: FASTTypeScriptDefaultType) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptObjectType) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPredefinedType) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPropertyIdentifier) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptPropertySignature) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTypeAliasDeclaration) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTypeAnnotation) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTypeIdentifier) size equals: 3.
+	self assert: (fast allWithType: FASTTypeScriptTypeParameter) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptTypeParameters) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'type Box<T = string> = { value: T };'.
+	self assert: (self topEntity isOfType: FASTTypeScriptTypeAliasDeclaration).
+	
+	"Testing value of monovalue relation name"
+	self assert: self topEntity name isNotNil.
+
+		stack push: self topEntity name.
+		self assert: self topEntity sourceCode equals: 'Box'.
+		self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier).
+		stack pop.
+	
+	"Testing value of monovalue relation type_parameters"
+	self assert: self topEntity type_parameters isNotNil.
+
+		stack push: self topEntity type_parameters.
+		self assert: self topEntity sourceCode equals: '<T = string>'.
+		self assert: (self topEntity isOfType: FASTTypeScriptTypeParameters).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'T = string'.
+			self assert: (self topEntity isOfType: FASTTypeScriptTypeParameter).
+			
+			"Testing value of monovalue relation name"
+			self assert: self topEntity name isNotNil.
+
+				stack push: self topEntity name.
+				self assert: self topEntity sourceCode equals: 'T'.
+				self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier).
+				stack pop.
+			
+			"Testing value of monovalue relation value"
+			self assert: self topEntity value isNotNil.
+
+				stack push: self topEntity value.
+				self assert: self topEntity sourceCode equals: '= string'.
+				self assert: (self topEntity isOfType: FASTTypeScriptDefaultType).
+				
+				"Testing value of monovalue relation childrenNode"
+				self assert: self topEntity childrenNode isNotNil.
+
+					stack push: self topEntity childrenNode.
+					self assert: self topEntity sourceCode equals: 'string'.
+					self assert: (self topEntity isOfType: FASTTypeScriptPredefinedType).
+					stack pop.
+				stack pop.
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation value"
+	self assert: self topEntity value isNotNil.
+
+		stack push: self topEntity value.
+		self assert: self topEntity sourceCode equals: '{ value: T }'.
+		self assert: (self topEntity isOfType: FASTTypeScriptObjectType).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'value: T'.
+			self assert: (self topEntity isOfType: FASTTypeScriptPropertySignature).
+			
+			"Testing value of monovalue relation name"
+			self assert: self topEntity name isNotNil.
+
+				stack push: self topEntity name.
+				self assert: self topEntity sourceCode equals: 'value'.
+				self assert: (self topEntity isOfType: FASTTypeScriptPropertyIdentifier).
+				stack pop.
+			
+			"Testing value of monovalue relation type"
+			self assert: self topEntity type isNotNil.
+
+				stack push: self topEntity type.
+				self assert: self topEntity sourceCode equals: ': T'.
+				self assert: (self topEntity isOfType: FASTTypeScriptTypeAnnotation).
+				
+				"Testing value of monovalue relation childrenNode"
+				self assert: self topEntity childrenNode isNotNil.
+
+					stack push: self topEntity childrenNode.
+					self assert: self topEntity sourceCode equals: 'T'.
+					self assert: (self topEntity isOfType: FASTTypeScriptTypeIdentifier)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIWhileStatement [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIWhileStatement 	"
+
+	self parse: 'while (n > 0) {
+  n--;
+}'.
+
+	self assert: (fast allWithType: FASTTypeScriptBinaryExpression) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptExpressionStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptNumber) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptParenthesizedExpression) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStatementBlock) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptUpdateExpression) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptWhileStatement) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'while (n > 0) {
+  n--;
+}' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTTypeScriptWhileStatement).
+	
+	"Testing value of monovalue relation body"
+	self assert: self topEntity body isNotNil.
+
+		stack push: self topEntity body.
+		self assert: self topEntity sourceCode equals: '{
+  n--;
+}' withPlatformLineEndings.
+		self assert: (self topEntity isOfType: FASTTypeScriptStatementBlock).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'n--;'.
+			self assert: (self topEntity isOfType: FASTTypeScriptExpressionStatement).
+			
+			"Testing value of monovalue relation expression"
+			self assert: self topEntity expression isNotNil.
+
+				stack push: self topEntity expression.
+				self assert: self topEntity sourceCode equals: 'n--'.
+				self assert: (self topEntity isOfType: FASTTypeScriptUpdateExpression).
+				
+				"Testing value of monovalue relation argument"
+				self assert: self topEntity argument isNotNil.
+
+					stack push: self topEntity argument.
+					self assert: self topEntity sourceCode equals: 'n'.
+					self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+					stack pop.
+				stack pop.
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation condition"
+	self assert: self topEntity condition isNotNil.
+
+		stack push: self topEntity condition.
+		self assert: self topEntity sourceCode equals: '(n > 0)'.
+		self assert: (self topEntity isOfType: FASTTypeScriptParenthesizedExpression).
+		
+		"Testing value of multivalued relation genericChildren"
+		self assert: self topEntity genericChildren size equals: 1.
+		
+			stack push: (stack top genericChildren at: 1).
+			self assert: self topEntity sourceCode equals: 'n > 0'.
+			self assert: (self topEntity isOfType: FASTTypeScriptBinaryExpression).
+			
+			"Testing value of monovalue relation left"
+			self assert: self topEntity left isNotNil.
+
+				stack push: self topEntity left.
+				self assert: self topEntity sourceCode equals: 'n'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			
+			"Testing value of monovalue relation right"
+			self assert: self topEntity right isNotNil.
+
+				stack push: self topEntity right.
+				self assert: self topEntity sourceCode equals: '0'.
+				self assert: (self topEntity isOfType: FASTTypeScriptNumber).
+				self assert: (self topEntity isOfType: FASTTLiteral)
+]
+
+{ #category : 'tests' }
+FASTTypeScriptImporterTest >> testGeneratedExGenByAIWithStatement [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIWithStatement 	"
+
+	self parse: 'with (obj) {
+  value;
+}'.
+
+	self assert: (fast allWithType: FASTTypeScriptExpressionStatement) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptIdentifier) size equals: 2.
+	self assert: (fast allWithType: FASTTypeScriptParenthesizedExpression) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptProgram) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptStatementBlock) size equals: 1.
+	self assert: (fast allWithType: FASTTypeScriptWithStatement) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: 'with (obj) {
+  value;
+}' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTTypeScriptWithStatement).
+	
+	"Testing value of monovalue relation body"
+	self assert: self topEntity body isNotNil.
+
+		stack push: self topEntity body.
+		self assert: self topEntity sourceCode equals: '{
+  value;
+}' withPlatformLineEndings.
+		self assert: (self topEntity isOfType: FASTTypeScriptStatementBlock).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'value;'.
+			self assert: (self topEntity isOfType: FASTTypeScriptExpressionStatement).
+			
+			"Testing value of monovalue relation expression"
+			self assert: self topEntity expression isNotNil.
+
+				stack push: self topEntity expression.
+				self assert: self topEntity sourceCode equals: 'value'.
+				self assert: (self topEntity isOfType: FASTTypeScriptIdentifier).
+				stack pop.
+			stack pop.
+		stack pop.
+	
+	"Testing value of monovalue relation object"
+	self assert: self topEntity object isNotNil.
+
+		stack push: self topEntity object.
+		self assert: self topEntity sourceCode equals: '(obj)'.
+		self assert: (self topEntity isOfType: FASTTypeScriptParenthesizedExpression).
+		
+		"Testing value of multivalued relation genericChildren"
+		self assert: self topEntity genericChildren size equals: 1.
+		
+			stack push: (stack top genericChildren at: 1).
+			self assert: self topEntity sourceCode equals: 'obj'.
+			self assert: (self topEntity isOfType: FASTTypeScriptIdentifier)
+]
+
+{ #category : 'tests' }
 FASTTypeScriptImporterTest >> testGeneratedExceptionHandling [
 	<generated>
 	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
