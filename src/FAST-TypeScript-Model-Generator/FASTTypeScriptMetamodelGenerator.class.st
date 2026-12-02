@@ -585,6 +585,7 @@ FASTTypeScriptMetamodelGenerator >> defineHierarchy [
 	
 	omittingTypeAnnotation --|> tExpression .
 	optingTypeAnnotation --|> tExpression .
+	addingTypeAnnotation --|> tExpression .
 
 	"--- Expression concrete class hierarchy (F2) ---"
 	binaryExpression --|> expression.
